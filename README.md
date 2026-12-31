@@ -1,14 +1,14 @@
-Student Management System
+# **Student Management System**
 
 A containerized Student Management System backend built using Node.js, Express.js, Docker, and Docker Compose, with an automated CI/CD pipeline using GitHub Actions.
 
-Project Overview
+## **Project Overview**
 
 The Student Management System is a backend application developed using Node.js and Express.js. It runs inside a Docker container to provide a consistent application environment.
 
 The project also uses GitHub Actions to automate code checking, Docker image building, and publishing images to GitHub Container Registry (GHCR).
 
-Technologies Used
+## **Technologies Used**
 Node.js: JavaScript runtime environment.
 Express.js: Backend web application framework.
 Docker: Containerization platform.
@@ -16,7 +16,7 @@ Docker Compose: Container management and orchestration.
 GitHub: Source code management.
 GitHub Actions: CI/CD automation.
 GitHub Container Registry (GHCR): Docker image storage.
-Project Structure
+## **Project Structure**
 text
 studnet-management-system/
 │
@@ -37,7 +37,7 @@ studnet-management-system/
 ├── Dockerfile
 └── README.md
 
-Features
+## **Features**
 Express.js backend server.
 REST API endpoints.
 Health-check endpoint.
@@ -47,19 +47,9 @@ Environment variable configuration.
 Automated CI/CD using GitHub Actions.
 Automated Docker image building.
 Docker image publishing to GHCR.
-Application Endpoints
-Method	Endpoint	Description
-GET	/	Displays application status.
-GET	/health	Checks server health.
-Example Health Check Response
-json
-{
-  "status": "success",
-  "message": "Server is healthy"
-}
 
-Installation and Setup
-1. Clone the Repository
+## **Installation and Setup**
+### **1. Clone the Repository**
 bash
 git clone https://github.com/YOUR-USERNAME/YOUR-REPOSITORY.git
 
@@ -69,7 +59,7 @@ Navigate to the project directory:
 bash
 cd studnet-management-system
 
-2. Install Dependencies
+### **2. Install Dependencies**
 
 Navigate to the app directory:
 
@@ -108,15 +98,15 @@ Health check:
 text
 http://localhost:5000/health
 
-Docker Setup
-Build Docker Image
+## **Docker Setup**
+### **Build Docker Image**
 
 Navigate to the project root directory and execute:
 
 bash
 docker build -t student-management-system .
 
-Run Docker Container
+### **Run Docker Container**
 bash
 docker run -d -p 5000:5000 --env-file .env --name student-management-container student-management-system
 
@@ -132,7 +122,7 @@ Remove Container
 bash
 docker rm student-management-container
 
-Docker Compose Setup
+## **Docker Compose Setup**
 
 Docker Compose simplifies the process of building and running the application container.
 
@@ -156,7 +146,7 @@ Stop Application
 bash
 docker compose -f Docker-Compose.yaml down
 
-CI/CD Pipeline Using GitHub Actions
+## **CI/CD Pipeline Using GitHub Actions**
 
 This project uses GitHub Actions to automate Continuous Integration and Continuous Delivery.
 
@@ -208,7 +198,7 @@ Push Image to GHCR
     v
 Docker Image Published
 
-Docker Image Registry
+🐋 Docker Image Registry
 
 Docker images are published to GitHub Container Registry.
 
@@ -220,16 +210,16 @@ ghcr.io/YOUR-USERNAME/YOUR-REPOSITORY:latest
 
 The workflow also generates a commit-specific image tag.
 
-Environment Variables
+🔐 Environment Variables
 
 The application uses the following environment variable:
 
 Variable	Description	Default
 PORT	Application server port	5000
 
-Keep sensitive environment variables out of public repositories.
+Note: Keep sensitive environment variables out of public repositories.
 
-Testing the Application
+🧪 Testing the Application
 
 After starting the application, open your browser and visit:
 
@@ -247,7 +237,7 @@ http://localhost:5000/health
 
 A successful health check returns HTTP status code 200.
 
-Future Improvements
+## **Future Improvements**
 Student registration functionality.
 Add, update, and delete student records.
 Database integration using MongoDB or MySQL.
@@ -255,7 +245,7 @@ Student authentication and authorization.
 Frontend integration.
 Automated application testing.
 Automatic production deployment.
-Learning Objectives
+🎯 Learning Objectives
 
 This project demonstrates practical knowledge of:
 
@@ -266,10 +256,18 @@ Docker Compose configuration.
 Git and GitHub version control.
 CI/CD pipeline implementation.
 Automated Docker image publishing.
-Author
+## **Author**
 
 Student Management System Project
 
 Developed as a practical project to demonstrate backend development, containerization, and DevOps automation.
 
-Note: This project currently provides a basic Express backend and health-check endpoint. Full student management functionality and production deployment can be added in future versions.
+📝 Note: This project currently provides a basic Express backend and health-check endpoint. Full student management functionality and production deployment can be added in future versions.
+
+<p align="center">
+
+⭐ If you find this project useful, consider giving it a star!
+
+Built with ❤️ using Node.js, Docker and GitHub Actions.
+
+</p>
