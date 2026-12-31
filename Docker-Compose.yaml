@@ -1,0 +1,13 @@
+services:
+  student-app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: student-management-container
+    ports:
+      - "5000:5000"
+    env_file:
+      - .env
+    restart: unless-stopped
+
+
