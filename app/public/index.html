@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#172554">
+  <meta name="description" content="A clear, friendly dashboard for managing students and campus life.">
+  <title>StudentHub — Student Management</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/><path d="M20 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-5 5"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.7a8 8 0 0 1-1.7 1l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.7-1l-1.7.7-1.4-2.4 1.4-1.1a7 7 0 0 1 0-2l-1.4-1.1 1.4-2.4 1.7.7a8 8 0 0 1 1.7-1l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.7 1l1.7-.7 1.4 2.4-1.4 1.1a7 7 0 0 1 0 2Z" transform="translate(-1 -1) scale(1.08)"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="m7 14 5-5 5 5M12 9v12"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14m-7-7 7 7-7 7"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m18 6-12 12M6 6l12 12"/></symbol>
+    <symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 7h16M7 12h10m-7 5h4"/></symbol>
+    <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  </svg>
+
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+      <a class="brand" href="#overview" aria-label="StudentHub home">
+        <span class="brand-mark"><svg class="icon"><use href="#i-book"/></svg></span>
+        <span>student<span class="brand-light">hub</span></span>
+      </a>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav class="nav-list">
+        <a class="nav-link active" href="#overview"><svg class="icon"><use href="#i-grid"/></svg><span>Overview</span></a>
+        <a class="nav-link" href="#students"><svg class="icon"><use href="#i-users"/></svg><span>Students</span><span class="nav-count" id="nav-count">08</span></a>
+        <a class="nav-link" href="#courses"><svg class="icon"><use href="#i-book"/></svg><span>Courses</span></a>
+        <a class="nav-link" href="#attendance"><svg class="icon"><use href="#i-calendar"/></svg><span>Attendance</span></a>
+        <a class="nav-link" href="#reports"><svg class="icon"><use href="#i-chart"/></svg><span>Reports</span></a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="help-card">
+          <div class="help-spark">✦</div>
+          <strong>Need a hand?</strong>
+          <p>Our team is here to help you get the most out of StudentHub.</p>
+          <a href="mailto:support@studenthub.example">Visit help center <svg class="icon"><use href="#i-arrow-right"/></svg></a>
+        </div>
+        <a class="nav-link settings-link" href="#settings"><svg class="icon"><use href="#i-settings"/></svg><span>Settings</span></a>
+        <button class="profile-card" type="button" aria-label="Signed in as Alex Morgan">
+          <span class="avatar avatar-admin">AM</span>
+          <span class="profile-copy"><strong>Alex Morgan</strong><small>School administrator</small></span>
+          <svg class="icon profile-chevron"><use href="#i-chevron"/></svg>
+        </button>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu icon-button" id="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false">
+          <span class="menu-lines"></span>
+        </button>
+        <div class="breadcrumb"><span>Workspace</span><svg class="icon"><use href="#i-chevron"/></svg><strong>Overview</strong></div>
+        <div class="topbar-actions">
+          <label class="search-box">
+            <svg class="icon"><use href="#i-search"/></svg>
+            <input id="global-search" type="search" placeholder="Search students..." aria-label="Search students">
+            <kbd>⌘ K</kbd>
+          </label>
+          <button class="icon-button notification-button" type="button" aria-label="Notifications">
+            <svg class="icon"><use href="#i-bell"/></svg><span class="notification-dot"></span>
+          </button>
+          <span class="topbar-divider"></span>
+          <div class="term-select"><span class="term-dot"></span><span>Current semester</span><svg class="icon"><use href="#i-chevron"/></svg></div>
+        </div>
+      </header>
+
+      <main class="content" id="overview">
+        <section class="welcome-row">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-line"></span> <span id="today-label"></span></p>
+            <h1>Good morning, Alex <span class="wave">✦</span></h1>
+            <p class="welcome-subtitle">Here’s what’s happening across your campus today.</p>
+          </div>
+          <button class="button button-primary" id="add-student-open" type="button"><svg class="icon"><use href="#i-plus"/></svg>Add student</button>
+        </section>
+
+        <section class="stats-grid" aria-label="School statistics">
+          <article class="stat-card">
+            <div class="stat-top"><span class="stat-icon students-icon"><svg class="icon"><use href="#i-users"/></svg></span><span class="stat-change"><svg class="icon"><use href="#i-arrow-up"/></svg> 12.8%</span></div>
+            <p class="stat-label">Total students</p><div class="stat-value" id="total-students">1,284</div><p class="stat-note">vs. last semester</p>
+            <div class="stat-sparkline sparkline-purple" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          </article>
+          <article class="stat-card">
+            <div class="stat-top"><span class="stat-icon courses-icon"><svg class="icon"><use href="#i-book"/></svg></span><span class="stat-change"><svg class="icon"><use href="#i-arrow-up"/></svg> 4.2%</span></div>
+            <p class="stat-label">Active courses</p><div class="stat-value">32</div><p class="stat-note">Across 6 departments</p>
+            <div class="stat-sparkline sparkline-blue" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          </article>
+          <article class="stat-card">
+            <div class="stat-top"><span class="stat-icon attendance-icon"><svg class="icon"><use href="#i-calendar"/></svg></span><span class="stat-change"><svg class="icon"><use href="#i-arrow-up"/></svg> 2.4%</span></div>
+            <p class="stat-label">Attendance rate</p><div class="stat-value">94.8<span class="stat-unit">%</span></div><p class="stat-note">This week <span class="note-separator">·</span> <strong>On track</strong></p>
+            <div class="stat-sparkline sparkline-green" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          </article>
+          <article class="stat-card">
+            <div class="stat-top"><span class="stat-icon faculty-icon"><svg class="icon"><use href="#i-chart"/></svg></span><span class="stat-change"><svg class="icon"><use href="#i-arrow-up"/></svg> 6.1%</span></div>
+            <p class="stat-label">Faculty members</p><div class="stat-value">86</div><p class="stat-note">Across all departments</p>
+            <div class="stat-sparkline sparkline-orange" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          </article>
+        </section>
+
+        <section class="middle-grid">
+          <article class="panel attendance-panel" id="attendance">
+            <div class="panel-heading">
+              <div><h2>Attendance overview</h2><p>Student attendance over the last 7 days</p></div>
+              <button class="select-button" type="button">This week <svg class="icon"><use href="#i-chevron"/></svg></button>
+            </div>
+            <div class="chart-summary"><strong>94.8%</strong><span class="positive-pill">+2.4%</span><small>vs. last week</small></div>
+            <div class="chart-wrap" role="img" aria-label="Attendance chart: rates ranged from 87 to 96 percent over the last seven days">
+              <div class="chart-y-labels"><span>100%</span><span>75%</span><span>50%</span><span>25%</span></div>
+              <div class="chart-area">
+                <div class="chart-grid"><i></i><i></i><i></i><i></i></div>
+                <svg class="attendance-chart" viewBox="0 0 620 150" preserveAspectRatio="none" aria-hidden="true">
+                  <defs><linearGradient id="chart-fill" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#6565e8" stop-opacity=".2"/><stop offset="100%" stop-color="#6565e8" stop-opacity="0"/></linearGradient></defs>
+                  <path class="chart-fill" d="M0 65 C28 68 42 46 78 52 S128 70 155 52 S205 30 232 40 S280 65 310 47 S362 20 388 33 S439 51 465 31 S510 16 542 28 S590 16 620 10 V150 H0Z"/>
+                  <path class="chart-line" d="M0 65 C28 68 42 46 78 52 S128 70 155 52 S205 30 232 40 S280 65 310 47 S362 20 388 33 S439 51 465 31 S510 16 542 28 S590 16 620 10"/>
+                  <circle cx="620" cy="10" r="4.5" class="chart-point"/>
+                </svg>
+                <div class="chart-x-labels"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+              </div>
+            </div>
+          </article>
+          <article class="panel courses-panel" id="courses">
+            <div class="panel-heading"><div><h2>Course distribution</h2><p>Students by department</p></div><button class="icon-button panel-more" type="button" aria-label="More course options"><svg class="icon"><use href="#i-more"/></svg></button></div>
+            <div class="distribution">
+              <div class="donut" role="img" aria-label="Course distribution across departments"><div class="donut-center"><strong>1,284</strong><span>students</span></div></div>
+              <div class="legend">
+                <div><i class="legend-dot dot-purple"></i><span>Engineering</span><strong>32%</strong></div>
+                <div><i class="legend-dot dot-blue"></i><span>Business</span><strong>24%</strong></div>
+                <div><i class="legend-dot dot-orange"></i><span>Arts &amp; Design</span><strong>18%</strong></div>
+                <div><i class="legend-dot dot-green"></i><span>Sciences</span><strong>16%</strong></div>
+                <div><i class="legend-dot dot-gray"></i><span>Other</span><strong>10%</strong></div>
+              </div>
+            </div>
+            <a class="text-link" href="#students">View all departments <svg class="icon"><use href="#i-arrow-right"/></svg></a>
+          </article>
+        </section>
+
+        <section class="panel students-panel" id="students">
+          <div class="panel-heading student-heading">
+            <div><h2>Recently added students</h2><p>A quick look at your latest enrollments</p></div>
+            <div class="table-actions">
+              <label class="table-search"><svg class="icon"><use href="#i-search"/></svg><input id="student-search" type="search" placeholder="Search students..." aria-label="Search roster"></label>
+              <label class="filter-wrap"><svg class="icon"><use href="#i-filter"/></svg><select id="status-filter" aria-label="Filter students by status"><option value="all">All students</option><option value="Active">Active</option><option value="Pending">Pending</option></select></label>
+              <a class="button button-secondary view-all" href="#students">View all <svg class="icon"><use href="#i-arrow-right"/></svg></a>
+            </div>
+          </div>
+          <div class="table-scroll">
+            <table>
+              <thead><tr><th>STUDENT</th><th>ID NUMBER</th><th>COURSE</th><th>ENROLLED</th><th>STATUS</th><th><span class="sr-only">Actions</span></th></tr></thead>
+              <tbody id="student-rows"></tbody>
+            </table>
+            <div class="empty-state" id="empty-state" hidden>No students match your search.</div>
+          </div>
+          <div class="table-footer"><span id="results-count">Showing 5 of 1,284 students</span><div class="pagination"><button type="button" disabled aria-label="Previous page"><svg class="icon"><use href="#i-chevron"/></svg></button><button type="button" class="page-current" aria-current="page">1</button><button type="button">2</button><button type="button">3</button><span>…</span><button type="button">12</button><button type="button" aria-label="Next page"><svg class="icon"><use href="#i-chevron"/></svg></button></div></div>
+        </section>
+
+        <footer class="footer"><span>© <span id="current-year"></span> StudentHub</span><span>Made for better campus days <span class="footer-heart">♥</span></span></footer>
+      </main>
+    </div>
+  </div>
+
+  <div class="sidebar-scrim" id="sidebar-scrim"></div>
+  <div class="modal-backdrop" id="student-modal" hidden>
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-heading"><div><span class="modal-kicker">STUDENT RECORD</span><h2 id="modal-title">Add a student</h2><p>Enter the student’s details to add them to your roster.</p></div><button class="icon-button modal-close" type="button" aria-label="Close dialog"><svg class="icon"><use href="#i-close"/></svg></button></div>
+      <form id="student-form">
+        <div class="form-grid">
+          <label class="form-field form-full">Full name<input name="name" type="text" placeholder="e.g. Taylor Johnson" required maxlength="80"></label>
+          <label class="form-field">Student ID<input name="id" type="text" placeholder="e.g. STU-1042" required maxlength="20"></label>
+          <label class="form-field">Course<select name="course" required><option value="" disabled selected>Select course</option><option>Computer Science</option><option>Business Administration</option><option>Graphic Design</option><option>Data Science</option><option>Psychology</option><option>Engineering</option></select></label>
+          <label class="form-field">Email address<input name="email" type="email" placeholder="student@school.edu" required maxlength="120"></label>
+          <label class="form-field">Status<select name="status"><option>Active</option><option>Pending</option></select></label>
+        </div>
+        <div class="modal-actions"><button class="button button-secondary modal-cancel" type="button">Cancel</button><button class="button button-primary" type="submit"><svg class="icon"><use href="#i-plus"/></svg>Add student</button></div>
+      </form>
+    </section>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
